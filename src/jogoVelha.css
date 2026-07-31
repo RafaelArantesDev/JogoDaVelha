@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow-y: hidden;
+    font-family: sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-size: 44px;
+    font-weight: 600;
+    padding-top: 1.5rem;
+}
+
+.inputs {
+    margin: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 1rem;
+}
+
+.inputs label {
+    font-size: 16px;
+}
+
+#nomes {
+    display: flex;
+    justify-content: center;
+    gap: 20rem;
+    margin-bottom: 2rem;
+}
+
+#tryAgain {
+   position: relative;
+   top: -100px;
+   right: -1100px;
+   padding: 6px;
+   font-weight: 600;
+   background-color: rgb(126, 117, 98);
+   color: bisque;
+   border-radius: 4px;
+   border: solid 1px transparent;
+   margin: 1rem;
+   transition: .2s;
+   cursor: pointer;
+}
+
+#tryAgain:hover {
+   position: relative;
+   top: -100px;  
+   right: -1100px;
+   padding: 6px;
+   font-weight: 600;
+   background-color: rgb(210, 171, 86);
+   color: rgb(58, 54, 45);
+   border-radius: 4px;
+   border: solid 1px transparent;
+   margin: 1rem;
+   cursor: pointer;
+}
+
+#go {
+   padding: 6px;
+   font-weight: 600;
+   background-color: rgb(126, 117, 98);
+   color: bisque;
+   border-radius: 4px;
+   border: solid 1px transparent;
+   margin-top: 1rem;
+   transition: .2s;
+   cursor: pointer;
+   max-width: 4rem;
+}
+
+#go:hover {
+   padding: 6px;
+   font-weight: 600;
+   background-color: rgb(210, 171, 86);
+   color: rgb(58, 54, 45);
+   border-radius: 4px;
+   border: solid 1px transparent;
+   margin-top: 1rem;
+   cursor: pointer;
+}
+
+table {
+    width: 404px;
+    height: 404px;
+    text-align: center;
+    border: 1px solid transparent;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+#tabulero {
+    position: absolute;
+}
+
+
+#box-tabuleiro {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
+
+td:not(#c7):not(#c8):not(#c9) {
+    border-bottom: 4px solid black;
+}
+
+td:not(#c1):not(#c4):not(#c7) {
+    border-left: 4px solid black;
+}
+
+td:not(#c1):not(#c2):not(#c3) {
+    border-top: 4px solid black;
+}
+
+td:not(#c3):not(#c6):not(#c9) {
+    border-right: 4px solid black;
+}
+
+td:hover {
+    background-color: rgb(231, 227, 227);
+}
+
+td{
+    width: 133px;
+    height: 133px;
+    font-size: 30px;
+}
+
+.win{
+    background-color: #57d728;
+}

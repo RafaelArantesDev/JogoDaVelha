@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="src/jogoVelha.css">
+    <title>Document</title>
+</head>
+<body>
+    <header id="topo-velha">
+        <h1>Jogo da Velha</h1>
+        <div class="inputs">
+            <div>
+                <label for="name1">Informe o nome do Jogador N°1: ( O )</label>
+                <input class="input-box" type="text" name="name1">
+            </div>
+            
+            <div>
+                <label for="name2">Informe o nome do Jogador N°2: ( x )</label>
+                <input class="input-box" type="text" name="name2">
+            </div>
+            <button id="go">Iniciar</button>
+
+            <div id="nomes">
+                <p id="player1"></p>
+                <div>
+                    <p id="jogadorVez"></p>
+                </div>
+                <p id="player2"></p>
+            </div>
+        </div>
+    </header>
+    <main id="tabuleiro">
+        <div id="box-tabuleiro">
+        </div>
+    </main>
+    <script src="src/jogoVelha.js" defer></script>
+</body>
+</html>
