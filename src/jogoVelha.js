@@ -113,9 +113,11 @@ const combinacoes = [['c1', 'c2', 'c3'],
 ]
 
 
-function verificandoVitory (event){
+function verificandoVitory (){
     let venceu = false
-    const ganhador = document.getElementById('jogadorVez').innerText
+    const pl1 = document.getElementById('player1').innerText
+    const pl2 = document.getElementById('player2').innerText
+
     for (let i = 0; i < combinacoes.length; i++){
         const combinacaoAtual = combinacoes[i]
 
@@ -124,10 +126,12 @@ function verificandoVitory (event){
         const elemento3 = document.getElementById(combinacaoAtual[2])
 
         if ( elemento1.innerText === elemento2.innerText &&
-            elemento2.innerText === elemento3.innerText &&
-            elemento1.innerText != ""
+             elemento2.innerText === elemento3.innerText &&
+             elemento1.innerText != ""
         ) {
-            alert("Parabens "  + " você ganhou!!")
+            let vencedor = elemento1.innerText === 'O' ? pl1 : pl2
+            alert("Parabéns " + vencedor + ", você ganhou!!")
+
             elemento1.classList.add('win')
             elemento2.classList.add('win')
             elemento3.classList.add('win')
