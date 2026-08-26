@@ -148,8 +148,8 @@ const combinacoes = [
 function verificandoVitoria() {
   let venceu = false;
 
-  const nome1 = jogador1.innerText.replace(" (O)", "");
-  const nome2 = jogador2.innerText.replace(" (X)", "");
+  const nome1 = jogador1.innerText.replace("(O)", "");
+  const nome2 = jogador2.innerText.replace("(X)", "");
 
   for (let i = 0; i < combinacoes.length; i++) {
     const combinacaoAtual = combinacoes[i];
@@ -175,25 +175,23 @@ function verificandoVitoria() {
       jogadorVez.innerText = vencedor + " venceu!";
       jogadorVez.classList.add('win')
       break;
-    }
-  }
+    }}
 
-  if (venceu) {
-    return;
-  }
+    if(venceu) {
+        return;
+    }
 
   const celulas = document.querySelectorAll("td");
   let movimentos = 0;
 
-  for (let i = 0; i < celulas.length; i++) {
-    if (celulas[i].innerText !== "") {
-      movimentos++;
+    for (let i = 0; i < celulas.length; i++) {
+        if (celulas[i].innerText !== "") {
+          movimentos++;
+        }
     }
-  }
 
-  if (movimentos === 9) {
-    jogoEncerrado = true;
-    jogadorVez.innerText = "Empate!";
-    
-  }
+    if (movimentos === 9) {
+        jogoEncerrado = true;
+        jogadorVez.innerText = "Empate!";
+    }
 }
