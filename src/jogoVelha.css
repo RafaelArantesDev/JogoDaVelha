@@ -1,140 +1,444 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-botao: rgb(126, 117, 98);
+  --cor-botao-hover: rgb(210, 171, 86);
+
+  --cor-texto-botao: bisque;
+  --cor-texto-hover: rgb(58, 54, 45);
+
+  --cor-hover: rgb(231, 227, 227);
+  --cor-vitoria: #57d728;
+
+  --cor-linha: #000;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-    overflow-y: hidden;
-    font-family: sans-serif;
+  min-height: 100dvh;
+}
+
+/* ====================================================== */
+/* ESTRUTURA PRINCIPAL */
+/* ====================================================== */
+
+#app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow: hidden;
+}
+
+/* ====================================================== */
+/* CABEÇALHO */
+/* ====================================================== */
+
+#topo-velha {
+  width: 100%;
+
+  padding: clamp(0.7rem, 2vh, 1.5rem) clamp(1rem, 3vw, 2rem) 0.5rem;
 }
 
 h1 {
-    text-align: center;
-    font-size: 44px;
-    font-weight: 600;
-    padding-top: 1.5rem;
+  margin-bottom: clamp(0.6rem, 1.5vh, 1rem);
+
+  text-align: center;
+
+  font-size: clamp(1.7rem, 4vw, 2.75rem);
+  font-weight: 600;
+
+  line-height: 1;
 }
+
+/* ====================================================== */
+/* INPUTS */
+/* ====================================================== */
 
 .inputs {
-    margin: 1rem;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: 1rem;
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    auto;
+
+  align-items: end;
+
+  gap: clamp(0.6rem, 2vw, 1.5rem);
+
+  width: min(100%, 850px);
+
+  margin: 0 auto;
 }
 
-.inputs label {
-    font-size: 16px;
+.input-jogador {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 0.3rem;
 }
 
-#nomes {
-    display: flex;
-    justify-content: center;
-    gap: 20rem;
-    margin-bottom: 2rem;
+.input-jogador label {
+  font-size: clamp(0.75rem, 1.8vw, 1rem);
+  font-weight: 600;
 }
 
+.input-box {
+  width: 100%;
+  min-width: 0;
+
+  height: 36px;
+
+  padding: 0 0.6rem;
+
+  font-size: 0.95rem;
+
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+/* ====================================================== */
+/* BOTÕES */
+/* ====================================================== */
+
+#go,
 #tryAgain {
-   position: relative;
-   top: -100px;
-   right: -1100px;
-   padding: 6px;
-   font-weight: 600;
-   background-color: rgb(126, 117, 98);
-   color: bisque;
-   border-radius: 4px;
-   border: solid 1px transparent;
-   margin: 1rem;
-   transition: .2s;
-   cursor: pointer;
+  height: 36px;
+
+  padding: 0 0.8rem;
+
+  color: var(--cor-texto-botao);
+
+  font-weight: 600;
+
+  background-color: var(--cor-botao);
+
+  border: 1px solid transparent;
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
 }
 
+#go:hover,
 #tryAgain:hover {
-   position: relative;
-   top: -100px;  
-   right: -1100px;
-   padding: 6px;
-   font-weight: 600;
-   background-color: rgb(210, 171, 86);
-   color: rgb(58, 54, 45);
-   border-radius: 4px;
-   border: solid 1px transparent;
-   margin: 1rem;
-   cursor: pointer;
+  color: var(--cor-texto-hover);
+
+  background-color: var(--cor-botao-hover);
 }
 
 #go {
-   padding: 6px;
-   font-weight: 600;
-   background-color: rgb(126, 117, 98);
-   color: bisque;
-   border-radius: 4px;
-   border: solid 1px transparent;
-   margin-top: 1rem;
-   transition: .2s;
-   cursor: pointer;
-   max-width: 4rem;
+  white-space: nowrap;
 }
 
-#go:hover {
-   padding: 6px;
-   font-weight: 600;
-   background-color: rgb(210, 171, 86);
-   color: rgb(58, 54, 45);
-   border-radius: 4px;
-   border: solid 1px transparent;
-   margin-top: 1rem;
-   cursor: pointer;
+/* ====================================================== */
+/* INFORMAÇÕES DOS JOGADORES */
+/* ====================================================== */
+
+#nomes {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 1rem;
+
+  width: min(100%, 850px);
+
+  min-height: 28px;
+
+  margin: 0.65rem auto 0;
+
+  font-size: clamp(0.8rem, 2vw, 1rem);
 }
 
-table {
-    width: 404px;
-    height: 404px;
-    text-align: center;
-    border: 1px solid transparent;
-    border-collapse: collapse;
-    font-size: 16px;
+#nomes p {
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-#tabulero {
-    position: absolute;
+#player1 {
+  text-align: left;
 }
 
+#player2 {
+  text-align: right;
+}
+
+#jogadorVez {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ====================================================== */
+/* ÁREA DO JOGO */
+/* ====================================================== */
+
+#tabuleiro {
+  display: grid;
+
+  grid-template-rows: 1fr auto;
+
+  align-items: center;
+  justify-items: center;
+
+  min-height: 0;
+
+  width: 100%;
+
+  padding: clamp(0.3rem, 1vh, 0.8rem) 1rem clamp(0.5rem, 1.5vh, 1rem);
+
+  overflow: hidden;
+}
 
 #box-tabuleiro {
-    display: flex;
-    justify-content: center;
-    align-content: center;
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 0;
+
+  width: 100%;
+  height: 100%;
 }
 
+/* ====================================================== */
+/* TABULEIRO */
+/* ====================================================== */
+
+#tabelaVelha {
+  width: min(430px, 82vw, calc(100dvh - 220px));
+
+  height: min(430px, 82vw, calc(100dvh - 220px));
+
+  table-layout: fixed;
+
+  border-collapse: collapse;
+
+  border-spacing: 0;
+
+  flex-shrink: 0;
+}
+
+#tabelaVelha tr {
+  width: 100%;
+  height: 33.333%;
+}
+
+#tabelaVelha td {
+  width: 33.333%;
+  height: 33.333%;
+
+  padding: 0;
+
+  text-align: center;
+  vertical-align: middle;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: clamp(2rem, 8vmin, 3.5rem);
+  font-weight: 600;
+
+  line-height: 1;
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition: background-color 0.15s;
+}
+
+/* ====================================================== */
+/* LINHAS DO JOGO DA VELHA */
+/* ====================================================== */
 
 td:not(#c7):not(#c8):not(#c9) {
-    border-bottom: 4px solid black;
+  border-bottom: 4px solid var(--cor-linha);
 }
 
 td:not(#c1):not(#c4):not(#c7) {
-    border-left: 4px solid black;
+  border-left: 4px solid var(--cor-linha);
 }
 
 td:not(#c1):not(#c2):not(#c3) {
-    border-top: 4px solid black;
+  border-top: 4px solid var(--cor-linha);
 }
 
 td:not(#c3):not(#c6):not(#c9) {
-    border-right: 4px solid black;
+  border-right: 4px solid var(--cor-linha);
 }
 
 td:hover {
-    background-color: rgb(231, 227, 227);
+  background-color: var(--cor-hover);
 }
 
-td{
-    width: 133px;
-    height: 133px;
-    font-size: 30px;
+td.win {
+  background-color: var(--cor-vitoria);
 }
 
-.win{
-    background-color: #57d728;
+/* ====================================================== */
+/* AÇÕES */
+/* ====================================================== */
+
+#acoes {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  min-height: 42px;
+
+  margin-top: 0.3rem;
+}
+
+#tryAgain {
+  display: block;
+
+  margin: 0 auto;
+}
+
+/* ====================================================== */
+/* TABLETS / TELAS MAIS BAIXAS */
+/* ====================================================== */
+
+@media (max-height: 700px) {
+  #topo-velha {
+    padding-top: 0.6rem;
+  }
+
+  h1 {
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+  }
+
+  #nomes {
+    margin-top: 0.4rem;
+  }
+
+  #tabelaVelha {
+    width: min(370px, 72vw, calc(100dvh - 190px));
+
+    height: min(370px, 72vw, calc(100dvh - 190px));
+  }
+}
+
+/* ====================================================== */
+/* MOBILE */
+/* ====================================================== */
+
+@media (max-width: 600px) {
+  #topo-velha {
+    padding: 0.7rem 0.8rem 0.3rem;
+  }
+
+  h1 {
+    margin-bottom: 0.6rem;
+  }
+
+  .inputs {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  #go {
+    grid-column: 1 / -1;
+
+    width: 100%;
+  }
+
+  .input-jogador label {
+    font-size: 0.75rem;
+  }
+
+  .input-box {
+    height: 34px;
+
+    padding: 0 0.4rem;
+
+    font-size: 0.85rem;
+  }
+
+  #go {
+    height: 34px;
+  }
+
+  #nomes {
+    gap: 0.35rem;
+
+    margin-top: 0.45rem;
+
+    font-size: 0.78rem;
+  }
+
+  #tabelaVelha {
+    width: min(92vw, calc(100dvh - 225px));
+
+    height: min(92vw, calc(100dvh - 225px));
+  }
+
+  #acoes {
+    min-height: 38px;
+  }
+
+  #tryAgain {
+    height: 34px;
+  }
+}
+
+/* ====================================================== */
+/* CELULARES PEQUENOS */
+/* ====================================================== */
+
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.55rem;
+  }
+
+  .input-jogador label {
+    font-size: 0.7rem;
+  }
+
+  #nomes {
+    font-size: 0.72rem;
+  }
+
+  #tabuleiro {
+    padding-inline: 0.5rem;
+  }
+
+  #tabelaVelha {
+    width: min(94vw, calc(100dvh - 215px));
+
+    height: min(94vw, calc(100dvh - 215px));
+  }
 }

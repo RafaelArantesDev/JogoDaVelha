@@ -1,40 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
 
-    <link rel="stylesheet" href="src/jogoVelha.css">
-    <title>Document</title>
-</head>
-<body>
-    <header id="topo-velha">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="src/jogoVelha.css" />
+
+    <title>Jogo da Velha</title>
+  </head>
+
+  <body>
+    <div id="app">
+      <header id="topo-velha">
         <h1>Jogo da Velha</h1>
-        <div class="inputs">
-            <div>
-                <label for="name1">Informe o nome do Jogador N°1: ( O )</label>
-                <input class="input-box" type="text" name="name1">
-            </div>
-            
-            <div>
-                <label for="name2">Informe o nome do Jogador N°2: ( x )</label>
-                <input class="input-box" type="text" name="name2">
-            </div>
-            <button id="go">Iniciar</button>
 
-            <div id="nomes">
-                <p id="player1"></p>
-                <div>
-                    <p id="jogadorVez"></p>
-                </div>
-                <p id="player2"></p>
-            </div>
+        <div class="inputs">
+          <div class="input-jogador">
+            <label for="name1"> Jogador 1 (O) </label>
+
+            <input
+              id="name1"
+              class="input-box"
+              type="text"
+              name="name1"
+              placeholder="Nome do jogador"
+            />
+          </div>
+
+          <div class="input-jogador">
+            <label for="name2"> Jogador 2 (X) </label>
+
+            <input
+              id="name2"
+              class="input-box"
+              type="text"
+              name="name2"
+              placeholder="Nome do jogador"
+            />
+          </div>
+
+          <button id="go">Iniciar</button>
         </div>
-    </header>
-    <main id="tabuleiro">
-        <div id="box-tabuleiro">
+
+        <div id="nomes">
+          <p id="player1"></p>
+
+          <p id="jogadorVez">Informe os jogadores para começar</p>
+
+          <p id="player2"></p>
         </div>
-    </main>
+      </header>
+
+      <main id="tabuleiro">
+        <div id="box-tabuleiro"></div>
+
+        <div id="acoes"></div>
+      </main>
+    </div>
+
     <script src="src/jogoVelha.js" defer></script>
-</body>
+  </body>
 </html>
